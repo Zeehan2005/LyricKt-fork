@@ -74,6 +74,8 @@ suspend fun FrameLayout.mountLyrics(
 | --- | --- |
 | 进度采样、开始播放、暂停或缓冲变化 | `syncPlayback(positionMs, playing)`。默认由组件在两次上报之间推进内部时钟。 |
 | 播放时由宿主提供逐帧位置（可选） | 设置 `playbackPositionReader`，回调返回播放器的毫秒位置。返回 `null` 时保持当前歌词位置。播放状态和跳转继续通过对应方法上报。 |
+| 逐字渲染提前量 | `wordLeadMs` 默认为 0 毫秒。正值让逐字动画提前，不改变行聚焦、间奏或跳转目标。 |
+| 歌词整体偏移 | `lyricOffsetMs` 默认为 0 毫秒。正值延后，负值提前。宿主可从 `LyricSong.audioOffsets` 选取适用值，切歌或切换音频格式时重新设置。播放进度和跳转仍使用原始媒体时间。 |
 | 单曲循环或外部跳转（当前无预览） | `syncPlayback(positionMs, playing, discontinuity = true)`。 |
 | 用户点击歌词 | `onSeek(targetMs)` 回调原始歌词行起点，组件已切到预览状态，宿主执行一次播放器跳转。 |
 | 拖动宿主进度条 | `previewSeek(targetMs)` 更新预览位置。松手后由宿主执行跳转，取消拖动时用实际位置结束预览。 |

@@ -74,6 +74,8 @@ All timestamps are in milliseconds on the same media timeline. View methods and 
 | --- | --- |
 | Position sample, play, pause, or buffering change | `syncPlayback(positionMs, playing)`. By default, the view advances its own clock between samples. |
 | Host position on each playing frame (optional) | Set `playbackPositionReader` to a callback that returns the player position in milliseconds. Return `null` to hold the displayed position. Continue reporting playback state and seeks through their corresponding methods. |
+| Word animation lead | `wordLeadMs` defaults to 0 ms. Positive values advance word animations without changing line focus, interludes, or seek targets. |
+| Overall lyric offset | `lyricOffsetMs` defaults to 0 ms. Positive values delay lyrics and negative values advance them. The host can select a value from `LyricSong.audioOffsets` and should update it when the track or audio format changes. Keep playback samples and seeks in original media time. |
 | Track loop or external seek (no active preview) | `syncPlayback(positionMs, playing, discontinuity = true)`. |
 | User taps a lyric line | `onSeek(targetMs)` receives the original line start time. The view enters seek preview automatically; trigger a player seek in the host. |
 | User drags host seek bar | `previewSeek(targetMs)` updates the preview position. Execute the seek on release, or end the preview with the actual position if cancelled. |
